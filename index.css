@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", sans-serif;
+  
+  --color-gold: #C5A059;
+  --color-dark: #121212;
+  --color-paper: #F5F2ED;
+}
+
+.luxury-text-shadow {
+  text-shadow: 0 2px 15px rgba(0, 0, 0, 0.15);
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-dark font-sans;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+.glass-card {
+  @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl;
+}
+
+.btn-primary {
+  @apply bg-dark text-paper px-8 py-3 rounded-full hover:bg-gold hover:text-dark transition-all duration-500 ease-out font-medium uppercase tracking-widest text-xs hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0;
+}
+
+.btn-outline {
+  @apply border border-dark/20 px-8 py-3 rounded-full hover:border-dark transition-all duration-500 ease-out font-medium uppercase tracking-widest text-xs hover:bg-dark/5 hover:-translate-y-0.5 active:translate-y-0;
+}
+
+/* FullCalendar Customization */
+.admin-calendar .fc {
+  @apply font-sans;
+  --fc-border-color: rgba(18, 18, 18, 0.05);
+  --fc-button-bg-color: transparent;
+  --fc-button-border-color: rgba(18, 18, 18, 0.1);
+  --fc-button-text-color: #121212;
+  --fc-button-hover-bg-color: #121212;
+  --fc-button-hover-border-color: #121212;
+  --fc-button-active-bg-color: #121212;
+  --fc-button-active-border-color: #121212;
+  --fc-today-bg-color: rgba(197, 160, 89, 0.05);
+  --fc-event-bg-color: #C5A059;
+  --fc-event-border-color: transparent;
+  --fc-event-text-color: #F5F2ED;
+}
+
+.admin-calendar .fc-event {
+  @apply shadow-md;
+  border-radius: 6px !important;
+  padding: 6px 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-calendar .fc-event:hover {
+  @apply shadow-lg;
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+.admin-calendar .fc-daygrid-event {
+  @apply mb-1;
+  background-color: #B08D4A !important; /* Slightly darker gold for better contrast */
+  color: #FFFFFF !important;
+}
+
+.admin-calendar .fc-timegrid-event {
+  background-color: #B08D4A !important;
+  color: #FFFFFF !important;
+}
+
+.admin-calendar .fc-daygrid-event-dot {
+  display: none !important;
+}
+
+.admin-calendar .fc-event-time {
+  @apply font-black block mb-1 uppercase tracking-tighter;
+  font-size: 11px !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.admin-calendar .fc-event-title {
+  @apply font-extrabold block leading-tight;
+  font-size: 13px !important;
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.admin-calendar .fc-timegrid-slot {
+  height: 45px !important;
+}
+
+.admin-calendar .fc-timegrid-axis-cushion,
+.admin-calendar .fc-timegrid-slot-label-cushion {
+  @apply font-bold text-dark/60;
+  font-size: 11px !important;
+}
+
+.admin-calendar .fc-col-header-cell-cushion {
+  @apply font-serif py-2 block;
+  font-size: 1.2rem !important;
+  color: #121212 !important;
+}
+
+.admin-calendar .fc-toolbar-title {
+  @apply font-serif text-2xl;
+  font-family: var(--font-serif) !important;
+  font-size: 1.5rem !important;
+}
+
+.admin-calendar .fc-button {
+  @apply rounded-xl px-4 py-2 text-xs uppercase tracking-widest font-bold transition-all;
+  border-radius: 0.75rem !important;
+  padding: 0.5rem 1rem !important;
+  font-size: 0.75rem !important;
+}
+
+.admin-calendar .fc-button-primary:not(:disabled).fc-button-active,
+.admin-calendar .fc-button-primary:not(:disabled):active {
+  @apply bg-dark text-paper border-dark;
+  background-color: #121212 !important;
+  color: #F5F2ED !important;
+  border-color: #121212 !important;
+}
